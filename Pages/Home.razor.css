@@ -1,0 +1,111 @@
+.event-page {
+    max-width: 42rem;
+    margin: 3rem auto;
+}
+
+.event-heading {
+    margin-bottom: 2rem;
+}
+
+.eyebrow {
+    margin-bottom: 0.5rem;
+    color: #5b65cc;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.event-heading h1 {
+    margin-bottom: 0.5rem;
+    color: #20243a;
+    font-weight: 700;
+}
+
+.intro {
+    margin: 0;
+    color: #646b7c;
+}
+
+.event-form {
+    padding: 2rem;
+    border: 1px solid #e4e6ee;
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: 0 0.75rem 2rem rgba(32, 36, 58, 0.06);
+}
+
+.form-field {
+    margin-bottom: 1.25rem;
+}
+
+.form-field label {
+    display: block;
+    margin-bottom: 0.45rem;
+    color: #292e42;
+    font-weight: 600;
+}
+
+.form-field ::deep .form-control {
+    min-height: 2.9rem;
+    border-color: #d9dce6;
+}
+
+.form-field ::deep .validation-message {
+    display: block;
+    margin-top: 0.35rem;
+}
+
+.create-button {
+    width: 100%;
+    min-height: 2.9rem;
+    margin-top: 0.25rem;
+    background-color: #525bc4;
+    border-color: #525bc4;
+}
+
+.create-button:hover {
+    background-color: #414aa9;
+    border-color: #414aa9;
+}
+
+.event-preview {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    border: 1px solid #e4e6ee;
+    border-radius: 0.75rem;
+    background: #f8f9fd;
+}
+
+.event-preview .eyebrow {
+    margin-bottom: 0.4rem;
+}
+
+.event-preview h2 {
+    margin-bottom: 0.8rem;
+    color: #20243a;
+    font-size: 1.25rem;
+}
+
+.preview-detail {
+    margin: 0.25rem 0 0;
+    color: #646b7c;
+}
+
+.event-confirmation {
+    margin-top: 1.5rem;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid #b9e2ca;
+    border-radius: 0.75rem;
+    background: #f0fbf4;
+    color: #245c39;
+}
+
+@media (max-width: 640px) {
+    .event-page {
+        margin: 1.5rem auto;
+    }
+
+    .event-form {
+        padding: 1.25rem;
+    }
+}

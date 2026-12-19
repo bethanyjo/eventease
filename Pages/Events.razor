@@ -1,0 +1,17 @@
+@page "/events"
+
+<PageTitle>Events</PageTitle>
+
+<section class="container py-4">
+    <h1>Upcoming events</h1>
+    <p class="text-secondary mb-4">Browse events and open one to see details or register.</p>
+
+    <Virtualize Items="@EventCatalog.All" Context="eventDetails" ItemSize="330" OverscanCount="2">
+        @{
+            var editableEvent = eventDetails;
+        }
+        <div class="mb-3" @key="eventDetails.Id">
+            <EventCard @bind-Event="editableEvent" />
+        </div>
+    </Virtualize>
+</section>

@@ -1,0 +1,80 @@
+@page "/"
+@using System.ComponentModel.DataAnnotations
+
+<PageTitle>Create an event</PageTitle>
+
+<section class="event-page">
+    <div class="event-heading">
+        <p class="eyebrow">EVENTEASE</p>
+        <h1>Create an event</h1>
+        <p class="intro">Add the details and start bringing people together.</p>
+    </div>
+
+    <EditForm Model="@eventDraft" OnValidSubmit="@CreateEvent" class="event-form">
+        <DataAnnotationsValidator />
+        <div class="form-field">
+            <label for="event-name">Event name</label>
+            <input id="event-name" class="form-control" @bind="eventDraft.Name" @bind:event="oninput" @bind:after="ClearSubmission" placeholder="e.g. Summer garden party" />
+            <ValidationMessage For="@(() => eventDraft.Name)" />
+        </div>
+
+        <div class="form-field">
+            <label for="event-date">Date</label>
+            <input id="event-date" type="date" class="form-control" @bind="eventDraft.Date" @bind:event="oninput" @bind:after="ClearSubmission" />
+            <ValidationMessage For="@(() => eventDraft.Date)" />
+        </div>
+
+        <div class="form-field">
+            <label for="event-location">Location</label>
+            <input id="event-location" class="form-control" @bind="eventDraft.Location" @bind:event="oninput" @bind:after="ClearSubmission" placeholder="Add a venue or address" />
+            <ValidationMessage For="@(() => eventDraft.Location)" />
+        </div>
+
+        <button type="submit" class="btn btn-primary create-button">Create event</button>
+    </EditForm>
+
+    <section class="event-preview" aria-live="polite">
+        <p class="eyebrow">LIVE PREVIEW</p>
+        <h2>@(string.IsNullOrWhiteSpace(eventDraft.Name) ? "Your event name" : eventDraft.Name)</h2>
+        <p class="preview-detail">
+            @(eventDraft.Date.HasValue ? eventDraft.Date.Value.ToString("MMMM d, yyyy") : "Date not selected")
+        </p>
+        <p class="preview-detail">
+            @(string.IsNullOrWhiteSpace(eventDraft.Location) ? "Location not added" : eventDraft.Location)
+        </p>
+    </section>
+
+    @if (eventSubmitted)
+    {
+        <div class="event-confirmation" role="status">
+            Event details are valid and ready to use.
+        </div>
+    }
+</section>
+
+@code {
+    private EventDraft eventDraft = new();
+    private bool eventSubmitted;
+
+    private void CreateEvent()
+    {
+        eventSubmitted = true;
+    }
+
+    private void ClearSubmission()
+    {
+        eventSubmitted = false;
+    }
+
+    private sealed class EventDraft
+    {
+        [Required(ErrorMessage = "Enter an event name.")]
+        public string Name { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Choose a date.")]
+        public DateTime? Date { get; set; }
+
+        [Required(ErrorMessage = "Enter a location.")]
+        public string Location { get; set; } = string.Empty;
+    }
+}

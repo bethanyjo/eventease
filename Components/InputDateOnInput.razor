@@ -1,0 +1,10 @@
+@inherits InputDate<DateOnly?>
+
+<input type="date" class="@CssClass" @attributes="AdditionalAttributes" value="@CurrentValueAsString" @oninput="HandleInput" />
+
+@code {
+    private void HandleInput(ChangeEventArgs args)
+    {
+        CurrentValueAsString = args.Value?.ToString();
+    }
+}

@@ -1,0 +1,54 @@
+@page "/session"
+@inject UserSessionTracker UserSession
+@inject AttendanceTracker Attendance
+
+<PageTitle>User session tracker</PageTitle>
+
+<section class="container py-4">
+    <h1>User session tracker</h1>
+    <p class="text-secondary">Session state is held in memory for this browser tab and resets when the app reloads.</p>
+
+    <dl class="row mt-4">
+        <dt class="col-sm-3">Session ID</dt>
+        <dd class="col-sm-9"><code>@UserSession.SessionId</code></dd>
+        <dt class="col-sm-3">Started</dt>
+        <dd class="col-sm-9">@UserSession.StartedAt.ToLocalTime().ToString("g")</dd>
+        <dt class="col-sm-3">Attendee</dt>
+        <dd class="col-sm-9">@(UserSession.Attendee?.Name ?? "Not registered yet")</dd>
+        @if (UserSession.Attendee is { } attendee)
+        {
+            <dt class="col-sm-3">Email</dt>
+            <dd class="col-sm-9">@attendee.Email</dd>
+        }
+    </dl>
+
+    <h2 class="h4 mt-4">Your event participation</h2>
+    @if (Participations.Count == 0)
+    {
+        <p>You have not registered for an event in this session.</p>
+    }
+    else
+    {
+        <div class="list-group">
+            @foreach (var participation in Participations)
+            {
+                var eventDetails = EventCatalog.FindById(participation.EventId);
+                <div class="list-group-item" @key="participation.EventId">
+                    <h3 class="h5">@(eventDetails?.Name ?? "Event unavailable")</h3>
+                    <p class="mb-1">Registered @participation.RegisteredAt.ToLocalTime().ToString("g")</p>
+                    <p class="mb-2">
+                        Attendance:
+                        @(participation.HasAttended
+                            ? $"Checked in at {participation.AttendedAt?.ToLocalTime().ToString("g")}"
+                            : "Not checked in")
+                    </p>
+                    <a href="@EventRoutes.Details(participation.EventId)">View event</a>
+                </div>
+            }
+        </div>
+    }
+</section>
+
+@code {
+    private IReadOnlyList<EventParticipation> Participations => Attendance.ForSession(UserSession.SessionId);
+}

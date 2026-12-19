@@ -1,0 +1,67 @@
+<EditForm Model="@draft" OnValidSubmit="@Save" class="card h-100">
+    <DataAnnotationsValidator />
+    <div class="card-body">
+        <div class="mb-3">
+            <label class="form-label" for="@($"event-name-{Event.Id}")">Event name</label>
+            <InputTextOnInput id="@($"event-name-{Event.Id}")" class="form-control" @bind-Value="draft.Name" @bind-Value:after="MarkUnsaved" />
+            <ValidationMessage For="@(() => draft.Name)" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="@($"event-date-{Event.Id}")">Date</label>
+            <InputDateOnInput id="@($"event-date-{Event.Id}")" class="form-control" @bind-Value="draft.Date" @bind-Value:after="MarkUnsaved" />
+            <ValidationMessage For="@(() => draft.Date)" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="@($"event-location-{Event.Id}")">Location</label>
+            <InputTextOnInput id="@($"event-location-{Event.Id}")" class="form-control" @bind-Value="draft.Location" @bind-Value:after="MarkUnsaved" />
+            <ValidationMessage For="@(() => draft.Location)" />
+        </div>
+        <div class="d-flex align-items-center gap-3">
+            <button type="submit" class="btn btn-primary">Save changes</button>
+            <a href="@EventRoutes.Details(Event.Id)">View details</a>
+        </div>
+        @if (saved)
+        {
+            <p class="text-success mt-3 mb-0" role="status">Event details saved.</p>
+        }
+    </div>
+</EditForm>
+
+@code {
+    [Parameter, EditorRequired]
+    public EventDetails Event { get; set; } = new();
+
+    [Parameter]
+    public EventCallback<EventDetails> EventChanged { get; set; }
+
+    private EventDetails draft = new();
+    private bool saved;
+
+    protected override void OnParametersSet()
+    {
+        draft = Copy(Event);
+    }
+
+    private async Task Save()
+    {
+        Event.Name = draft.Name.Trim();
+        Event.Date = draft.Date;
+        Event.Location = draft.Location.Trim();
+        await EventChanged.InvokeAsync(Event);
+        saved = true;
+    }
+
+    private void MarkUnsaved()
+    {
+        saved = false;
+    }
+
+    private static EventDetails Copy(EventDetails source) => new()
+    {
+        Id = source.Id,
+        Name = source.Name,
+        Date = source.Date,
+        Location = source.Location,
+        Description = source.Description
+    };
+}

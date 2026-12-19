@@ -1,0 +1,31 @@
+@page "/events/{EventId:int}"
+
+<PageTitle>Event details</PageTitle>
+
+<section class="container py-4">
+    @if (EventCatalog.FindById(EventId) is { } eventDetails)
+    {
+        <p><a href="@EventRoutes.List">← All events</a></p>
+        <h1>@eventDetails.Name</h1>
+        <dl class="row mt-4">
+            <dt class="col-sm-3">Date</dt>
+            <dd class="col-sm-9">@(eventDetails.Date?.ToString("MMMM d, yyyy") ?? "Date not selected")</dd>
+            <dt class="col-sm-3">Location</dt>
+            <dd class="col-sm-9">@eventDetails.Location</dd>
+            <dt class="col-sm-3">About</dt>
+            <dd class="col-sm-9">@eventDetails.Description</dd>
+        </dl>
+        <a class="btn btn-primary" href="@EventRoutes.Registration(eventDetails.Id)">Register for this event</a>
+    }
+    else
+    {
+        <h1>Event not found</h1>
+        <p>This event may have been removed.</p>
+        <a href="@EventRoutes.List">Browse all events</a>
+    }
+</section>
+
+@code {
+    [Parameter]
+    public int EventId { get; set; }
+}
